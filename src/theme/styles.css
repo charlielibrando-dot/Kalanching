@@ -1,0 +1,52 @@
+:root {
+  --ion-font-family: 'Nunito', sans-serif;
+  --kc-bg: #FFF8E7; --kc-card: #FFFFFF; --kc-text: #493D32; --kc-muted: #6F6153; --kc-line: #EADFC4;
+  --ion-background-color: var(--kc-bg); --ion-text-color: #493D32; --ion-text-color-rgb: 73,61,50;
+  --ion-toolbar-background: var(--kc-bg); --ion-item-background: var(--kc-card); --ion-tab-bar-background: var(--kc-card);
+  --ion-tab-bar-color: #6F6153; --ion-tab-bar-color-selected: #3F7049; --ion-card-background: var(--kc-card);
+  --ion-color-primary: #437A4F; --ion-color-primary-rgb: 67,122,79; --ion-color-primary-contrast: #fff;
+  --ion-color-primary-contrast-rgb: 255,255,255; --ion-color-primary-shade: #3B6B46; --ion-color-primary-tint: #4F8A5B;
+  --ion-color-warning: #FFD166; --ion-color-warning-rgb: 255,209,102; --ion-color-warning-contrast: #493D32;
+  --ion-color-warning-contrast-rgb: 73,61,50; --ion-color-warning-shade: #E0B85A; --ion-color-warning-tint: #FFD675;
+  --ion-color-secondary: #F4A261; --ion-color-secondary-rgb: 244,162,97; --ion-color-secondary-contrast: #3A2F25;
+  --ion-color-secondary-contrast-rgb: 58,47,37; --ion-color-secondary-shade: #D78F55; --ion-color-secondary-tint: #F5AB71;
+  --ion-color-danger: #B8473A; --ion-color-danger-shade: #A23E33; --ion-color-danger-tint: #BF594E;
+}
+html.ion-palette-dark, html.ion-palette-dark.md, html.ion-palette-dark.ios {
+  --kc-bg: #16221A; --kc-card: #213328; --kc-text: #F6F1E4; --kc-muted: #C3CDBF; --kc-line: #36503F;
+  --ion-background-color: var(--kc-bg); --ion-background-color-rgb: 22,34,26; --ion-text-color: #F6F1E4; --ion-text-color-rgb: 246,241,228;
+  --ion-toolbar-background: var(--kc-bg); --ion-item-background: var(--kc-card); --ion-tab-bar-background: var(--kc-card);
+  --ion-tab-bar-color: #C3CDBF; --ion-tab-bar-color-selected: #FFD166; --ion-card-background: var(--kc-card);
+  --ion-color-primary: #8BCB88; --ion-color-primary-rgb: 139,203,136; --ion-color-primary-contrast: #12200F;
+  --ion-color-primary-contrast-rgb: 18,32,15; --ion-color-primary-shade: #7AB378; --ion-color-primary-tint: #97D094;
+  --ion-color-danger: #F09A8B; --ion-color-danger-contrast: #2A100C; --ion-color-danger-shade: #D3877A; --ion-color-danger-tint: #F2A497;
+}
+body { color: var(--kc-text); }
+ion-header { box-shadow: none; }
+ion-title { font-weight: 800; }
+ion-button { font-weight: 800; --border-radius: 16px; min-height: 48px; text-transform: none; letter-spacing: 0; }
+ion-toolbar ion-button { min-height: 44px; }
+ion-item { --border-radius: 14px; --min-height: 56px; margin-bottom: 8px; --border-color: var(--kc-line); }
+h1, h2, h3 { font-weight: 800; }
+h2 { font-size: 1.15rem; margin: 20px 4px 8px; }
+.wrap { max-width: 620px; margin: 0 auto; padding: 8px 16px 40px; }
+.card { display: block; background: var(--kc-card); border: 1px solid var(--kc-line); border-radius: 22px; padding: 16px; margin-bottom: 14px; color: inherit; text-decoration: none; }
+.muted { color: var(--kc-muted); }
+.amount { font-size: 2.3rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.row { display: flex; align-items: center; gap: 12px; }
+.between { justify-content: space-between; }
+.grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.total { background: var(--ion-color-warning); color: #493D32; border-radius: 22px; padding: 16px; }
+.total .muted { color: #5C4B35; }
+.weave { height: 14px; background: url('/assets/illustrations/decorative/banig.svg') repeat-x; background-size: auto 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 2px solid var(--kc-line); background: var(--kc-card); color: inherit; border-radius: 99px; min-height: 44px; padding: 0 16px; font: 700 .95rem 'Nunito', sans-serif; }
+.chip.on { border-color: var(--ion-color-primary); background: var(--ion-color-primary); color: var(--ion-color-primary-contrast); }
+.covers { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+.cover { background: var(--kc-card); border: 3px solid var(--kc-line); border-radius: 18px; padding: 8px; color: inherit; font: 700 .8rem 'Nunito', sans-serif; }
+.cover.on { border-color: var(--ion-color-primary); }
+.cover img { width: 100%; height: 72px; object-fit: contain; }
+.thumb { width: 72px; height: 72px; object-fit: contain; border-radius: 16px; flex: none; }
+img.photo { object-fit: cover; }
+.alert-wrapper { font-family: 'Nunito', sans-serif; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

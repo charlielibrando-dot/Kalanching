@@ -1,0 +1,9 @@
+{
+  "appId": "ph.kalanching.app",
+  "appName": "Kalanching",
+  "webDir": "www/browser",
+  "plugins": {
+    "CapacitorSQLite": { "androidIsEncryption": false, "iosIsEncryption": false },
+    "LocalNotifications": { "smallIcon": "ic_stat_coin", "iconColor": "#4F8A5B" }
+  }
+}

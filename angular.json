@@ -1,0 +1,44 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": { "analytics": false },
+  "projects": {
+    "kalanching": {
+      "projectType": "application", "root": "", "sourceRoot": "src", "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "www", "index": "src/index.html", "browser": "src/main.ts", "tsConfig": "tsconfig.json",
+            "polyfills": ["zone.js"],
+            "allowedCommonJsDependencies": ["sql.js"],
+            "assets": [
+              { "glob": "**/*", "input": "src/assets", "output": "assets" },
+              { "glob": "sql-wasm*.wasm", "input": "node_modules/sql.js/dist", "output": "assets/wasm" }
+            ],
+            "styles": [
+              "node_modules/@ionic/angular/css/core.css", "node_modules/@ionic/angular/css/normalize.css",
+              "node_modules/@ionic/angular/css/structure.css", "node_modules/@ionic/angular/css/typography.css",
+              "node_modules/@ionic/angular/css/padding.css", "node_modules/@ionic/angular/css/flex-utils.css",
+              "node_modules/@ionic/angular/css/palettes/dark.class.css",
+              "node_modules/@fontsource/nunito/latin-400.css", "node_modules/@fontsource/nunito/latin-ext-400.css",
+              "node_modules/@fontsource/nunito/latin-700.css", "node_modules/@fontsource/nunito/latin-ext-700.css",
+              "node_modules/@fontsource/nunito/latin-800.css", "node_modules/@fontsource/nunito/latin-ext-800.css",
+              "src/theme/styles.css"
+            ]
+          },
+          "configurations": {
+            "production": { "outputHashing": "all", "optimization": { "scripts": true, "styles": true, "fonts": false }, "budgets": [] },
+            "development": { "optimization": false, "sourceMap": true }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": { "development": { "buildTarget": "kalanching:build:development" } },
+          "defaultConfiguration": "development"
+        }
+      }
+    }
+  }
+}

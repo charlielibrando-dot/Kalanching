@@ -1,0 +1,46 @@
+{
+  "name": "kalanching",
+  "version": "1.0.0",
+  "engines": { "node": ">=24" },
+  "private": true,
+  "scripts": {
+    "start": "ng serve",
+    "build": "ng build",
+    "test": "tsx --test tests/*.test.ts",
+    "sync": "ng build && cap sync android",
+    "android": "npm run sync && cap open android",
+    "assets": "python3 scripts/make_assets.py"
+  },
+  "dependencies": {
+    "@angular/common": "^22.3.4",
+    "@angular/compiler": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "@angular/forms": "^22.3.4",
+    "@angular/platform-browser": "^22.3.4",
+    "@angular/router": "^22.3.4",
+    "@capacitor-community/sqlite": "^9.0.0",
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/local-notifications": "^9.0.1",
+    "@capacitor/share": "^9.0.3",
+    "@fontsource/nunito": "^6.0.0",
+    "@ionic/angular": "^9.1.2",
+    "ionicons": "^8.1.1",
+    "rxjs": "^7.8.2",
+    "sql.js": "^1.17.0",
+    "tslib": "^2.9.1",
+    "zone.js": "^0.16.4"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.4",
+    "@capacitor/cli": "^9.2.1",
+    "@types/node": "^26.6.12",
+    "@types/sql.js": "^1.16.1",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0"
+  }
+}
