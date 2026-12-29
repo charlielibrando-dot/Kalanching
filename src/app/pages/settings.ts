@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
-import { IonContent, IonHeader, IonIcon, IonInput, IonItem, IonSelect, IonSelectOption, IonTitle, IonToggle, IonToolbar, IonButton } from '@ionic/angular';
+import { IonContent, IonHeader, IonIcon, IonInput, IonItem, IonSelect, IonSelectOption, IonTitle, IonToggle, IonToolbar, IonButton, NavController } from '@ionic/angular';
+import { App } from '@capacitor/app';
 import { Settings } from '../core/models';
 import { Store } from '../services/store';
 import { Ui } from '../services/ui';
@@ -20,7 +21,6 @@ import { version } from '../../../package.json';
       <ion-item><ion-input #old label="Kasalukuyang PIN" labelPlacement="stacked" type="password" inputmode="numeric" maxlength="6"></ion-input></ion-item>
       <ion-item><ion-input #next label="Bagong PIN" labelPlacement="stacked" type="password" inputmode="numeric" maxlength="6"></ion-input></ion-item>
       <ion-button expand="block" fill="outline" (click)="changePin(old, next)">Palitan ang PIN</ion-button>
-      <ion-button expand="block" (click)="store.lock()">I-lock ngayon</ion-button>
 
       <h2>Itsura at privacy</h2>
       <ion-item><ion-icon slot="start" name="moon"></ion-icon><ion-select label="Theme" interface="popover" [value]="s.theme" (ionChange)="save({ theme: $event.detail.value })">
@@ -50,6 +50,10 @@ import { version } from '../../../package.json';
       <input #picker type="file" accept=".json,application/json" hidden (change)="restore($event)">
       <p class="muted">Hindi ina-upload kahit saan ang backup. Itago mo sa ligtas na lugar; hindi ito naka-encrypt.</p>
 
+      <h2>Account</h2>
+      <ion-button expand="block" (click)="logout()"><ion-icon slot="start" name="log-out"></ion-icon>Logout</ion-button>
+      <ion-button expand="block" color="danger" fill="outline" (click)="exit()"><ion-icon slot="start" name="power"></ion-icon>Exit app</ion-button>
+
       <h2>About Kalanching</h2>
       <div class="card" style="text-align:center">
         <img src="assets/branding/kalanching-icon.svg" alt="" style="width:80px">
@@ -63,6 +67,7 @@ import { version } from '../../../package.json';
 export class SettingsPage {
   store = inject(Store);
   private ui = inject(Ui);
+  private nav = inject(NavController);
   native = canRemind();
   version = version;
   days = ['Linggo', 'Lunes', 'Martes', 'Miyerkules', 'Huwebes', 'Biyernes', 'Sabado'];
@@ -84,6 +89,17 @@ export class SettingsPage {
       old.value = next.value = '';
       this.ui.toast('Napalitan na ang PIN.');
     } catch (e) { this.ui.error(e); }
+  }
+  async logout() {
+    if (!(await this.ui.confirm('Logout?', 'Hihingin ulit ang PIN mo. Hindi mabubura ang records.', 'Logout'))) return;
+    await this.nav.navigateRoot('/tabs/home');
+    this.store.lock();
+  }
+  async exit() {
+    if (!(await this.ui.confirm('Lalabas ka na ba?', 'Naka-save na ang ipon records mo.', 'Exit'))) return;
+    this.store.lock();
+    if (this.native) await App.exitApp();
+    else this.ui.toast('Sa phone app lang nagsasara ang Exit. Naka-logout ka na.', 'warning');
   }
   time(v: unknown) { if (typeof v === 'string' && /^\d\d:\d\d/.test(v)) this.remind({ reminder_time: v.slice(0, 5) }); }
   async backup() {

@@ -49,7 +49,7 @@ APK lang: `npm run sync`, tapos `cd android && ./gradlew assembleDebug` (Windows
 
 ## Mga desisyon
 - **Pera:** buong piso, integers lang.
-- **Pangalan:** optional, naka-save lang sa phone (kasama sa backup). May offline register: PIN (4 hanggang 6 na numero) at security question, isang user kada phone.
+- **Pangalan:** optional, naka-save lang sa phone (kasama sa backup). May offline register: PIN (4 hanggang 6 na numero) at security question, isang user kada phone. May Logout at Exit sa Settings (Android lang nagsasara ang Exit).
 - **Balance:** laging kinukuwenta mula sa denomination inventory, sa loob ng parehong SQLite transaction. May CHECK constraints laban sa negative.
 - **Doble tap:** may ID ang bawat submission kaya isang beses lang mase-save.
 - **Undo/Delete:** binabaligtad ang eksaktong items; nananatili ang record bilang "binawi". Hindi puwede sa saradong cycle.

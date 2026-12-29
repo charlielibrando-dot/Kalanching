@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { IonApp, IonButton, IonRouterOutlet, IonSpinner } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { home, time, settings, add, create, trash, arrowDownCircle, arrowUpCircle, ellipse, cash, gift, notifications, calendar, eye, eyeOff, cloudUpload, cloudDownload, checkmarkCircle, warning, alertCircle, arrowBack, close, search, ellipsisHorizontal, remove, arrowUndo, archive, volumeHigh, moon } from 'ionicons/icons';
+import { home, time, settings, add, create, trash, arrowDownCircle, arrowUpCircle, ellipse, cash, gift, notifications, calendar, eye, eyeOff, cloudUpload, cloudDownload, checkmarkCircle, warning, alertCircle, arrowBack, close, search, ellipsisHorizontal, remove, arrowUndo, archive, volumeHigh, moon, logOut, power } from 'ionicons/icons';
 import { ACHIEVEMENTS } from './core/models';
 import { Store } from './services/store';
 import { Ui } from './services/ui';
@@ -9,7 +9,7 @@ import { LockScreen } from './pages/lock';
 import { applyReminders } from './services/reminders';
 
 // keys are the kebab-case names used in templates
-addIcons(Object.fromEntries(Object.entries({ home, time, settings, add, create, trash, arrowDownCircle, arrowUpCircle, ellipse, cash, gift, notifications, calendar, eye, eyeOff, cloudUpload, cloudDownload, checkmarkCircle, warning, alertCircle, arrowBack, close, search, ellipsisHorizontal, remove, arrowUndo, archive, volumeHigh, moon }).map(([n, svg]) => [n.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()), svg])));
+addIcons(Object.fromEntries(Object.entries({ home, time, settings, add, create, trash, arrowDownCircle, arrowUpCircle, ellipse, cash, gift, notifications, calendar, eye, eyeOff, cloudUpload, cloudDownload, checkmarkCircle, warning, alertCircle, arrowBack, close, search, ellipsisHorizontal, remove, arrowUndo, archive, volumeHigh, moon, logOut, power }).map(([n, svg]) => [n.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()), svg])));
 
 @Component({
   selector: 'app-root',
