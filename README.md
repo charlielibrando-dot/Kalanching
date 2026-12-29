@@ -2,16 +2,6 @@
 
 Offline-first na digital logbook para sa totoong alkansya. Hindi ito e-wallet o bangko.
 
-**Stack:** Ionic 9, Angular 22, TypeScript, Capacitor 9, SQLite.
-
-## Status
-| Item | Estado |
-|---|---|
-| Logic tests (`npm test`) | 11/11 pasado |
-| Browser end-to-end (SQLite via sql.js) | pasado |
-| Android project | na-generate |
-| APK build | **hindi pa nasusubukan** (walang access sa Android SDK noong ginawa) |
-| Native SQLite, notifications, share sheet, icon at splash sa device | **hindi pa nasusubukan** |
 
 ## Kailangan
 - Node.js **24** o mas bago
